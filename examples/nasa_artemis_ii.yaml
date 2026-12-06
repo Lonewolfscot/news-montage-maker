@@ -1,0 +1,63 @@
+# Example montage script: every source is official NASA footage from the NASA Image and Video
+# Library (images.nasa.gov). NASA-created media is generally not copyrighted; see
+# https://www.nasa.gov/nasa-brand-center/images-and-media/ for the usage rules.
+#
+# Render it with:
+#   news-montage render examples/nasa_artemis_ii.yaml
+#   news-montage post   examples/nasa_artemis_ii.yaml --dry-run
+
+title: "Artemis II Liftoff"
+date: 2026-04-01
+open: "NASA Spotlight"          # spoken first, followed by the date (no year): "Wednesday, April first"
+
+# Words on screen are written one way, spoken another. (SPCX -> "Space X" is built in.)
+pronunciations:
+  SLS: "S L S"
+
+style:
+  voice: en-US-ChristopherNeural   # any edge-tts voice
+  rate: "-3%"
+  caption_position: top            # top | middle | bottom; per-segment override available
+  beat: generate                   # "generate" (built-in synth beat), "none", or a path to your own music
+  music_duck_db: 17                # beat sits 16-19 dB under the voice
+
+# Used by `news-montage post`
+post:
+  article_url: https://www.nasa.gov/news-release/liftoff-nasa-launches-astronauts-on-historic-artemis-moon-mission/
+  style: "Plain and factual, like a NASA news brief."
+
+segments:
+  # 1. Narrated segment, with a manual crop offset (+0.4 = shift the 9:16 window toward the right)
+  - source: "https://images-assets.nasa.gov/video/KSC-20260319-MH-CSH01-0001-Artemis_II_Rollout_For_Launch_VAB-M19827.MP4/KSC-20260319-MH-CSH01-0001-Artemis_II_Rollout_For_Launch_VAB-M19827.MP4~large.mp4"
+    start: "0:26"
+    end: "0:38"
+    x_offset: 0.4
+    narration: "NASA's Artemis II rocket rolled out to Launch Pad 39B at Kennedy Space Center in Florida."
+    caption: "Artemis II rolls out to Pad 39B"
+    credit: "NASA / Kennedy Space Center"
+
+  # 2. Narrated segment; narration longer than the clip holds the last frame automatically
+  - source: "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~large.mp4"
+    start: "0:58"
+    end: "1:12"
+    narration: "On April first at six thirty-five p.m. Eastern, the SLS rocket lifted off with four astronauts aboard Orion."
+    caption: "Liftoff: April 1, 6:35 p.m. EDT"
+    credit: "NASA / Kennedy Space Center"
+
+  # 3. Closing shot of the launch, narrated
+  - source: "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~large.mp4"
+    start: "5:18"
+    end: "5:28"
+    narration: "Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen were headed around the Moon and back."
+    caption: "Four astronauts. One test flight around the Moon."
+    credit: "NASA / Kennedy Space Center"
+
+  # 4. Keep the clip's original audio (use this for interviews, press conferences and explainers).
+  #    The beat is ducked under it exactly as it is under narration.
+  - source: "https://images-assets.nasa.gov/video/jsc2026m000070-Artemis_II_Receive_Special_Message_from_Apollo_16_Astronaut_Charlie_Duke/jsc2026m000070-Artemis_II_Receive_Special_Message_from_Apollo_16_Astronaut_Charlie_Duke~large.mp4"
+    start: 10.4
+    end: 31.2
+    keep_audio: true
+    caption: "Apollo 16 astronaut Charlie Duke sends the Artemis II crew a message"
+    caption_position: bottom          # per-segment override
+    credit: "NASA / Johnson Space Center"

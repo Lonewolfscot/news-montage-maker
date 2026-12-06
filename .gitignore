@@ -1,0 +1,29 @@
+# media and render output (never commit footage, audio or renders)
+renders/
+cache/
+work/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.srt
+*.part
+# secrets and local config
+.env
+.env.*
+*.key
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

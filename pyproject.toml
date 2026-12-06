@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "news-montage-maker"
+version = "0.1.0"
+description = "Turn a simple YAML script into a phone-ready 9:16 news montage with narration, captions and credits."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Scott Medina" }]
+dependencies = [
+  "edge-tts>=6.1",
+  "PyYAML>=6.0",
+  "yt-dlp>=2024.8.6",
+  "Pillow>=10.1",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+news-montage = "news_montage_maker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
